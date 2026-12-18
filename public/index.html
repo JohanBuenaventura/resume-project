@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            try {
+                var savedScheme = localStorage.getItem('color-scheme');
+                if (savedScheme === 'light' || savedScheme === 'dark') {
+                    meta.content = savedScheme;
+                    document.documentElement.dataset.theme = savedScheme;
+                } else {
+                    meta.content = 'light dark';
+                    document.documentElement.dataset.theme =
+                        window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                var savedLayout = localStorage.getItem('sys-layout');
+                if (savedLayout) {
+                    document.documentElement.setAttribute('data-layout', savedLayout);
+                }
+            } catch (e) {
+                meta.content = 'light dark';
+            }
+        })();
+    </script>
+    <meta name="description" content="Johan Buenaventura — Full-Stack & Backend Developer portfolio, experience, projects, and credentials.">
+    <title>Resume / Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="layout.js" defer></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="#about" class="nav-brand" id="nav-brand">Portfolio</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#certifications">Credentials</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button type="button" id="print-resume-btn" class="nav-action-btn">
+                        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        <span>Print / PDF</span>
+                    </button>
+
+                    <button type="button" id="theme-toggle" class="nav-action-btn theme-toggle">
+                        <span class="theme-option theme-option-light">
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2"></path>
+                                <path d="M12 20v2"></path>
+                                <path d="m4.93 4.93 1.41 1.41"></path>
+                                <path d="m17.66 17.66 1.41 1.41"></path>
+                                <path d="M2 12h2"></path>
+                                <path d="M20 12h2"></path>
+                                <path d="m6.34 17.66-1.41 1.41"></path>
+                                <path d="m19.07 4.93-1.41 1.41"></path>
+                            </svg>
+                            <span class="visually-hidden">Switch to light theme</span>
+                        </span>
+                        <span class="theme-option theme-option-dark">
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                            </svg>
+                            <span class="visually-hidden">Switch to dark theme</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="container">
+            <main id="main-content">
+                <header class="portfolio-header anchor" id="about">
+                    <div class="hero-grid">
+                        <div class="hero-media">
+                            <div class="photo-frame" id="photo-frame" hidden>
+                                <img id="profile-photo" class="profile-photo" alt="Profile portrait" width="128" height="128">
+                            </div>
+                        </div>
+
+                        <div class="hero-copy">
+                            <div id="status-pill" class="status-pill" hidden></div>
+                            <h1 id="name" tabindex="-1">Loading...</h1>
+                            <p id="title" class="hero-role">Please wait</p>
+                            <p id="about-text" class="hero-bio">Loading profile details...</p>
+                            <div id="contact-links" class="contact-links"></div>
+                        </div>
+                    </div>
+
+                    <div id="hero-stats" class="hero-stats" aria-label="Portfolio highlights"></div>
+                </header>
+
+                <section class="section anchor" id="skills">
+                    <h2>Technical Skills</h2>
+                    <div id="core-skills" class="skills-grid"></div>
+                </section>
+
+                <section class="section anchor" id="experience">
+                    <h2>Experience</h2>
+                    <div id="experiences" class="timeline"></div>
+                </section>
+
+                <section class="section anchor" id="projects">
+                    <div class="section-header-row">
+                        <h2>Featured Projects</h2>
+                        <div id="project-filters" class="filter-bar" role="group" aria-label="Filter projects by technology"></div>
+                    </div>
+                    <div id="projects-container" class="projects-grid"></div>
+                </section>
+
+                <section class="section anchor" id="education">
+                    <h2>Education</h2>
+                    <div id="education-container" class="timeline"></div>
+                </section>
+
+                <section class="section anchor" id="certifications">
+                    <h2>Certifications &amp; Awards</h2>
+                    <div id="certifications-container" class="cert-grid"></div>
+                </section>
+
+                <section class="section anchor" id="languages-section" hidden>
+                    <h2>Languages</h2>
+                    <div id="languages-container" class="language-list"></div>
+                </section>
+            </main>
+
+            <footer class="site-footer">
+                <p class="footer-copy" id="footer-copy">Portfolio</p>
+                <div class="footer-right">
+                    <div id="footer-links" class="footer-links"></div>
+                    <a href="#about" class="back-to-top">Back to top ↑</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="resume.js"></script>
+</body>
+</html>
